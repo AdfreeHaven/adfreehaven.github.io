@@ -96,7 +96,7 @@
 
         .logo-container { display: flex; align-items: center; gap: 10px; text-decoration: none; }
         .logo-img { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2); }
-        .brand-name { font-size: 1 rem; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: flex; align-items: center; gap: 12px; }
+        .brand-name { font-size: 1rem; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: flex; align-items: center; gap: 12px; }
         .brand-divider { color: var(--border-color); font-weight: 300; }
         
         .nav-links { display: flex; gap: 20px; align-items: center; }
@@ -152,7 +152,7 @@
         .btn-action:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(14, 165, 233, 0.4); }
 
         .pin-display {
-            font-size: clamp(1.5rem, 5vw, 1.8rem); /* Font size reduced for better fit */
+            font-size: clamp(1.5rem, 5vw, 1.8rem);
             font-weight: 900; letter-spacing: 0.15em;
             background: linear-gradient(135deg, var(--primary), #059669);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -273,8 +273,6 @@
                     <h2 class="text-[10px] font-bold uppercase tracking-widest mt-1 mb-1 text-emerald-700 dark:text-emerald-400">Connection Code</h2>
                     
                     <div id="my-pin-display" class="pin-display bg-white/50 dark:bg-black/20 w-full py-1.5 rounded-xl border border-emerald-100 dark:border-emerald-800 shadow-inner" onclick="copyPin()" title="Click to Copy Code">----</div>
-                    
-                    <!-- Button Removed as requested -->
                 </div>
 
                 <!-- JOIN CARD -->
@@ -330,24 +328,58 @@
                     </button>
                 </div>
 
-                <!-- File Operations Area -->
+                <!-- File & Chat Operations Area -->
                 <div class="flex flex-col lg:flex-row gap-4 flex-grow h-full w-full">
                     
-                    <!-- COMPACT Drop Zone on Mobile -->
-                    <div class="lg:w-1/3 border-2 border-dashed border-gray-300 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer hover:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-all p-4 relative overflow-hidden group min-h-[160px] shrink-0" id="drop-zone">
-                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-sky-500 text-white flex items-center justify-center mb-2 shadow-md group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+                    <!-- LEFT COLUMN: Drop Zone + Quick Chat -->
+                    <div class="lg:w-5/12 flex flex-col gap-4 shrink-0">
+                        
+                        <!-- COMPACT Drop Zone -->
+                        <div class="border-2 border-dashed border-gray-300 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800/50 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer hover:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-all p-4 relative overflow-hidden group min-h-[140px]" id="drop-zone">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-sky-500 text-white flex items-center justify-center mb-2 shadow-md group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+                            </div>
+                            <h3 class="text-base font-bold mb-1">Send Files</h3>
+                            <p class="text-[11px] text-gray-500 mb-3">Drag & drop files here.</p>
+                            <input type="file" id="file-input" class="hidden" multiple>
+                            <button class="btn-action w-full max-w-[160px] py-2 text-xs rounded-lg" onclick="document.getElementById('file-input').click()">
+                                <i class="fa-solid fa-folder-open"></i> Select Files
+                            </button>
                         </div>
-                        <h3 class="text-base font-bold mb-1">Send Files</h3>
-                        <p class="text-[11px] text-gray-500 mb-3">Drag & drop files here.</p>
-                        <input type="file" id="file-input" class="hidden" multiple>
-                        <button class="btn-action w-full max-w-[160px] py-2 text-xs rounded-lg" onclick="document.getElementById('file-input').click()">
-                            <i class="fa-solid fa-folder-open"></i> Select Files
-                        </button>
+
+                        <!-- QUICK CHAT & LINKS BOX -->
+                        <div class="border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30 rounded-xl p-3 flex flex-col flex-grow min-h-[260px] max-h-[380px]">
+                            <div class="flex justify-between items-center mb-2 pb-2 border-b border-gray-200 dark:border-gray-700">
+                                <h3 class="font-bold text-sm flex items-center gap-1.5">
+                                    <i class="fa-solid fa-comments text-sky-500"></i> Quick Chat & Links
+                                </h3>
+                                <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300">
+                                    Direct P2P
+                                </span>
+                            </div>
+
+                            <!-- Chat Messages List -->
+                            <div id="chat-messages" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-1 mb-2 relative">
+                                <div id="empty-chat" class="h-full flex flex-col items-center justify-center text-gray-400 dark:text-gray-600 opacity-75 py-8 text-center">
+                                    <i class="fa-regular fa-paper-plane text-2xl mb-1.5"></i>
+                                    <p class="text-[11px] font-medium">Send a message or paste any link directly.</p>
+                                </div>
+                            </div>
+
+                            <!-- Chat Input Form -->
+                            <form id="chat-form" class="flex gap-2 items-center pt-1">
+                                <input type="text" id="chat-input" placeholder="Type message or paste link..." autocomplete="off"
+                                    class="flex-1 bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-700 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-sky-500 dark:text-white">
+                                <button type="submit" class="btn-action px-3.5 py-2 text-xs rounded-lg shrink-0" title="Send">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+
                     </div>
 
-                    <!-- EXPANDED Transfer List -->
-                    <div class="lg:w-2/3 border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30 rounded-xl p-4 flex flex-col flex-grow min-h-[400px]">
+                    <!-- RIGHT COLUMN: EXPANDED Transfer List -->
+                    <div class="lg:w-7/12 border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/30 rounded-xl p-4 flex flex-col flex-grow min-h-[400px]">
                         <div class="flex justify-between items-center mb-3">
                             <h3 class="font-bold text-lg">Transfer Queue</h3>
                             <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-1 rounded shadow-sm bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">
@@ -361,6 +393,7 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
             </div>
 
@@ -390,12 +423,10 @@
         let myPin = null;
         let activeConnection = null;
         let connectionState = 'DISCONNECTED'; 
-        let heartbeatInterval = null; // Keeps connection alive
+        let heartbeatInterval = null;
         const PREFIX = 'dt-ultra-'; 
         
         // --- MAXIMUM SPEED SETTINGS ---
-        // 512KB is the max safe size before packets drop on local routers.
-        // 32MB buffer lets the browser push huge amounts of data instantly.
         const CHUNK_SIZE = 512 * 1024; 
         const BUFFER_THRESHOLD = 32 * 1024 * 1024;
 
@@ -409,6 +440,9 @@
         const connectBtn = document.getElementById('connect-btn');
         const errorDisplay = document.getElementById('connection-error');
         const transfersList = document.getElementById('transfers-list');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
 
         function generateAlphaNumericPIN() {
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; 
@@ -456,19 +490,90 @@
             status.className = `text-[11px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm border ${bgClass} ${colorClass}`;
         }
 
-        // Heartbeat mechanism to keep connection alive indefinitely
+        // Heartbeat mechanism
         function startHeartbeat() {
             if (heartbeatInterval) clearInterval(heartbeatInterval);
             heartbeatInterval = setInterval(() => {
                 if (activeConnection && activeConnection.open) {
                     activeConnection.send({ type: 'heartbeat' });
                 }
-            }, 10000); // Ping every 10 seconds
+            }, 10000);
         }
         function stopHeartbeat() {
             if (heartbeatInterval) clearInterval(heartbeatInterval);
             heartbeatInterval = null;
         }
+
+        // --- CHAT & AUTO-LINK LOGIC ---
+        function escapeHTML(str) {
+            return str.replace(/[&<>"']/g, match => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[match]));
+        }
+
+        function linkifyText(text, isOutgoing) {
+            const escaped = escapeHTML(text);
+            const urlRegex = /((https?:\/\/|www\.)[^\s]+)/gi;
+            const linkClass = isOutgoing
+                ? 'underline font-bold text-white hover:text-emerald-100 break-all'
+                : 'underline font-bold text-sky-600 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 break-all';
+
+            return escaped.replace(urlRegex, (url) => {
+                const href = url.startsWith('http') ? url : 'https://' + url;
+                return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="${linkClass}">${url} <i class="fa-solid fa-arrow-up-right-from-square text-[9px] ml-0.5"></i></a>`;
+            });
+        }
+
+        window.copyChatText = function(btn, encodedText) {
+            const text = decodeURIComponent(encodedText);
+            navigator.clipboard.writeText(text).then(() => {
+                const icon = btn.querySelector('i');
+                icon.className = 'fa-solid fa-check text-emerald-500';
+                setTimeout(() => { icon.className = 'fa-regular fa-copy'; }, 1500);
+            });
+        }
+
+        function appendChatMessage(text, direction, timeStr) {
+            const emptyChat = document.getElementById('empty-chat');
+            if (emptyChat) emptyChat.remove();
+
+            const isOut = direction === 'out';
+            const time = timeStr || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const encodedText = encodeURIComponent(text);
+
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex flex-col ${isOut ? 'items-end' : 'items-start'} w-full`;
+
+            const bubbleClass = isOut
+                ? 'bg-gradient-to-r from-emerald-500 to-sky-500 text-white rounded-2xl rounded-tr-sm'
+                : 'bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 border border-gray-200 dark:border-slate-700 rounded-2xl rounded-tl-sm';
+
+            wrapper.innerHTML = `
+                <div class="max-w-[88%] px-3 py-2 shadow-sm text-xs leading-relaxed break-words ${bubbleClass}">
+                    <div>${linkifyText(text, isOut)}</div>
+                    <div class="flex items-center justify-end gap-2 mt-1 opacity-75 text-[9px]">
+                        <span>${time}</span>
+                        <button onclick="copyChatText(this, '${encodedText}')" class="hover:opacity-100 transition cursor-pointer" title="Copy">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text || !activeConnection || !activeConnection.open) return;
+
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            activeConnection.send({ type: 'chat', text: text, timestamp: time });
+            appendChatMessage(text, 'out', time);
+            chatInput.value = '';
+        });
 
         function initApp() {
             document.getElementById('my-device-name-input').value = `Device-${Math.random().toString(36).substring(2,6).toUpperCase()}`;
@@ -478,7 +583,7 @@
             new QRious({
                 element: document.getElementById('qr-canvas'),
                 value: window.location.origin + window.location.pathname + '?pin=' + myPin,
-                size: 190, // Size 
+                size: 190,
                 level: 'H'
             });
 
@@ -514,7 +619,7 @@
                     conn.on('data', handleIncomingData);
                     conn.on('close', resetUI);
                     conn.on('error', resetUI);
-                    startHeartbeat(); // Start keeping connection alive
+                    startHeartbeat();
                 };
 
                 document.getElementById('btn-reject').onclick = () => {
@@ -557,7 +662,7 @@
                             connectionState = 'CONNECTED';
                             activeConnection = conn;
                             showActiveView(pin, data.deviceName);
-                            startHeartbeat(); // Start keep alive for caller too
+                            startHeartbeat();
                         } else {
                             showError("Rejected by host.");
                             conn.close();
@@ -601,6 +706,8 @@
             targetPinInput.value = '';
             connectBtn.innerHTML = 'Connect Now <i class="fa-solid fa-arrow-right-to-bracket ml-1"></i>';
             transfersList.innerHTML = '<div id="empty-transfers" class="absolute inset-0 flex flex-col items-center justify-center text-gray-400 dark:text-gray-600 opacity-70"><i class="fa-solid fa-box-open text-4xl mb-2"></i><p class="text-xs font-medium">No active transfers.</p></div>';
+            chatMessages.innerHTML = '<div id="empty-chat" class="h-full flex flex-col items-center justify-center text-gray-400 dark:text-gray-600 opacity-75 py-8 text-center"><i class="fa-regular fa-paper-plane text-2xl mb-1.5"></i><p class="text-[11px] font-medium">Send a message or paste any link directly.</p></div>';
+            chatInput.value = '';
             updateNetworkStatus('<i class="fa-solid fa-check-circle"></i> Ready', 'text-emerald-700 border-emerald-300', 'bg-emerald-100 dark:bg-emerald-900/40 dark:text-emerald-400 dark:border-emerald-700');
             document.getElementById('approval-modal').classList.add('hidden');
             
@@ -650,12 +757,9 @@
             let currentChunk = 0;
             updateTransferStatus(transferId, 'Transferring...', 'text-sky-600');
             
-            // Loop pushes data to buffer, but DOES NOT mark as complete. 
-            // Sender relies entirely on Receiver's Sync Signals to show progress.
             while (currentChunk < totalChunks) {
                 if (cancelFlags[transferId]) return;
 
-                // Super fast backpressure check
                 while (activeConnection.dataChannel.bufferedAmount > BUFFER_THRESHOLD) {
                     await new Promise(r => setTimeout(r, 10)); 
                 }
@@ -665,11 +769,16 @@
                 activeConnection.send({ type: 'chunk', id: transferId, index: currentChunk, data: chunkData });
                 currentChunk++;
             }
-            // Sender waits for 'transfer_complete' signal from receiver to say Complete.
         }
 
         function handleIncomingData(data) {
-            if (data.type === 'heartbeat') return; // Just keeping connection open
+            if (data.type === 'heartbeat') return;
+
+            // Incoming Chat Message
+            if (data.type === 'chat') {
+                appendChatMessage(data.text, 'in', data.timestamp);
+                return;
+            }
 
             if (data.type === 'cancel') {
                 cancelFlags[data.id] = true;
@@ -679,13 +788,11 @@
                 return;
             }
 
-            // SENDER receives exact sync from receiver
             if (data.type === 'progress_sync') {
                 updateTransferProgress(data.id, data.progress, `${data.speed} MB/s`);
                 return;
             }
 
-            // SENDER receives final completion from receiver
             if (data.type === 'transfer_complete') {
                 document.getElementById(`cancel-btn-${data.id}`)?.remove();
                 updateTransferStatus(data.id, 'Complete', 'text-emerald-500');
@@ -693,7 +800,6 @@
                 return;
             }
 
-            // RECEIVER handling metadata & chunks
             if (data.type === 'metadata') {
                 cancelFlags[data.id] = false;
                 incomingTransfers[data.id] = { ...data, chunks: new Array(data.totalChunks), receivedCount: 0, startTime: performance.now(), lastUiUpdate: performance.now() };
@@ -708,7 +814,6 @@
                 transfer.receivedCount++;
 
                 const now = performance.now();
-                // Update receiver UI and Sync with Sender every 150ms
                 if (now - transfer.lastUiUpdate > 150 || transfer.receivedCount === transfer.totalChunks) {
                     const progress = (transfer.receivedCount / transfer.totalChunks) * 100;
                     const elapsedSec = (now - transfer.startTime) / 1000;
@@ -718,7 +823,6 @@
                     updateTransferProgress(data.id, progress, `${speedMBs} MB/s`);
                     transfer.lastUiUpdate = now;
                     
-                    // Send sync back to sender so progress bars match perfectly
                     activeConnection.send({ type: 'progress_sync', id: data.id, progress: progress, speed: speedMBs });
                 }
 
@@ -728,14 +832,12 @@
                     showDownloadButton(data.id, URL.createObjectURL(blob), transfer.name);
                     updateTransferStatus(data.id, 'Ready', 'text-emerald-500');
                     
-                    // Tell sender we are 100% finished
                     activeConnection.send({ type: 'transfer_complete', id: data.id });
                     delete incomingTransfers[data.id];
                 }
             }
         }
 
-        // Updated UI includes Cancel X button
         function createTransferUI(id, filename, size, direction) {
             document.getElementById('empty-transfers').style.display = 'none';
             const sizeMB = (size / (1024 * 1024)).toFixed(1);
@@ -796,7 +898,7 @@
                 statusEl.className = `text-[10px] font-bold ${colorClass} shrink-0 text-right`;
             }
             if (speedEl && (msg === 'Complete' || msg === 'Ready' || msg === 'Cancelled')) {
-                speedEl.style.display = 'none'; // Hide speed when done
+                speedEl.style.display = 'none';
             }
         }
 
